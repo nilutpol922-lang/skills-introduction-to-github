@@ -1,0 +1,6 @@
+date,category,value,quantity
+2024-01-01,alpha,10,2
+2024-01-02,beta,12,3
+2024-01-03,alpha,11,5
+2024-01-04,beta,50,4
+2024-01-05,alpha,,1
