@@ -14,7 +14,7 @@ LOGGER = logging.getLogger(__name__)
 
 def _find_date_column(data: pd.DataFrame) -> tuple[str | None, pd.Series | None]:
     for column in data.columns:
-        name_matches = any(part in column.lower() for part in ("date", "time"))
+        name_matches = any(part in str(column).lower() for part in ("date", "time"))
         parsed = pd.to_datetime(data[column], errors="coerce")
         if parsed.notna().any() and (
             name_matches or pd.api.types.is_datetime64_any_dtype(data[column])

@@ -5,7 +5,7 @@ import pandas as pd
 
 
 LOGGER = logging.getLogger(__name__)
-SUPPORTED_EXTENSIONS = {".csv", ".xls", ".xlsx", ".xlsm"}
+SUPPORTED_EXTENSIONS = {".csv", ".xls", ".xlsx", ".xlsm", ".xlsb"}
 
 
 def load_input_data(input_dir: str | Path) -> pd.DataFrame:

@@ -20,6 +20,20 @@ class PipelineTests(unittest.TestCase):
             data = load_input_data(directory)
         self.assertEqual(data["value"].tolist(), [1, 2])
 
+    def test_ingest_reads_all_excel_worksheets(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            directory = Path(temporary_directory)
+            path = directory / "workbook.xlsx"
+            with pd.ExcelWriter(path) as writer:
+                pd.DataFrame({"value": [1]}).to_excel(
+                    writer, sheet_name="first", index=False
+                )
+                pd.DataFrame({"value": [2]}).to_excel(
+                    writer, sheet_name="second", index=False
+                )
+            data = load_input_data(directory)
+        self.assertEqual(data["value"].tolist(), [1, 2])
+
     def test_clean_normalizes_names_and_removes_duplicate_rows(self):
         data = pd.DataFrame([[" x ", 1], [" x ", 1]], columns=[" value ", "value"])
         with self.assertLogs("src.clean", level=logging.WARNING):

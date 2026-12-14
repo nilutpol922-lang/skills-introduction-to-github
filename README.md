@@ -12,7 +12,7 @@ Create a Python 3.11 environment and install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Place `.csv`, `.xls`, `.xlsx`, or `.xlsm` files in `data/input/`. Run the full
+Place `.csv`, `.xls`, `.xlsx`, `.xlsm`, or `.xlsb` files in `data/input/`. Run the full
 pipeline with:
 
 ```bash

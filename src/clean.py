@@ -17,6 +17,8 @@ def clean_data(data: pd.DataFrame) -> pd.DataFrame:
     seen = set()
     for index, original_name in enumerate(original_names):
         name = str(original_name).strip()
+        if name != str(original_name):
+            LOGGER.warning("Whitespace or invalid column name found: %s", original_name)
         if not name:
             LOGGER.warning("Blank column name found at position %d", index)
             name = f"unnamed_{index + 1}"
